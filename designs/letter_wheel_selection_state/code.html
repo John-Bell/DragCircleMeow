@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter Wheel Selection State</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#F6BE39',
+        'on-gold-accent': '#261A00',
+        'gold-container': '#5C4300',
+        'on-gold-container': '#FFDFA0',
+        'wood-tile': '#835425',
+        'on-wood-tile': '#FFFFFF',
+        'wood-tile-edge': '#4C2700',
+        'forest-tile': '#1E4D3B',
+        'on-forest-tile': '#FFFFFF',
+        'unsolved-tile': '#111412',
+        'on-unsolved-tile': '#E2E3E0',
+        'scrim-dark': '#0C0F0D',
+        'scrim-light': '#F9FAF6',
+        'light-primary': '#013626',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E4D3B',
+        'light-on-primary-container': '#8CBDA6',
+        'light-secondary': '#835425',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBF87',
+        'light-on-secondary-container': '#4C2700',
+        'light-tertiary': '#3E2C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#594100',
+        'light-on-tertiary-container': '#DFAA24',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF6',
+        'light-surface-dim': '#D9DAD7',
+        'light-surface-bright': '#F9FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E5',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DCE5DE',
+        'light-on-surface-variant': '#414944',
+        'light-outline': '#717974',
+        'light-outline-variant': '#C0C9C2',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#A0D1B9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A0D1B9',
+        'dark-on-primary': '#033827',
+        'dark-primary-container': '#1E4D3B',
+        'dark-on-primary-container': '#8CBDA6',
+        'dark-secondary': '#F9BA82',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#683D0F',
+        'dark-on-secondary-container': '#E6A872',
+        'dark-tertiary': '#F6BE39',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#594100',
+        'dark-on-tertiary-container': '#DFAA24',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B29',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414944',
+        'dark-on-surface-variant': '#C0C9C2',
+        'dark-outline': '#8A938D',
+        'dark-outline-variant': '#414944',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#396754',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'tile': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.04em', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.04em', fontWeight: '800' }],
+        'tile-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'tile-md': ['22px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0.08em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.04em', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tile-press': '100ms',
+        'tile-reveal': '180ms',
+        'overlay-enter': '240ms',
+      },
+      transitionDelay: {
+        'tile-press': '0ms',
+        'tile-reveal': '0ms',
+        'overlay-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-press': 'ease-out',
+        'tile-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'overlay-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;600&amp;family=Hubot+Sans:wght@700;800&amp;family=Reddit+Mono:wght@700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-scrim-dark pt-14 pb-6 px-6 flex items-center justify-center">
+  <div class="relative w-72 h-72 rounded-full bg-forest-tile/45 border border-white/20 shadow-2xl flex items-center justify-center">
+
+    <!-- Active Word Preview Pill -->
+    <div class="absolute -top-12 px-4 py-1.5 rounded-full bg-gold-accent text-on-gold-accent shadow-lg border border-white/40">
+      <span class="font-headline text-headline-md uppercase tracking-widest">PEAK</span>
+    </div>
+
+    <!-- Swipe Connector Path (SVG) -->
+    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 288 288" aria-hidden="true">
+      <polyline points="144,44 239,113 203,225 85,225" fill="none" stroke="#F6BE39" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"></polyline>
+    </svg>
+
+    <!-- Selected Letter: P (Top: 0 deg) -->
+    <div class="absolute top-3 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-gold-accent text-on-gold-accent border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center scale-105">
+      <span class="font-tile text-tile-md uppercase">P</span>
+    </div>
+
+    <!-- Selected Letter: E (Top-Right: 72 deg) -->
+    <div class="absolute top-[85px] right-4 w-14 h-14 rounded-full bg-gold-accent text-on-gold-accent border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center scale-105">
+      <span class="font-tile text-tile-md uppercase">E</span>
+    </div>
+
+    <!-- Selected Letter: A (Bottom-Right: 144 deg) -->
+    <div class="absolute bottom-7 right-11 w-14 h-14 rounded-full bg-gold-accent text-on-gold-accent border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center scale-105">
+      <span class="font-tile text-tile-md uppercase">A</span>
+    </div>
+
+    <!-- Selected Letter: K (Bottom-Left: 216 deg) -->
+    <div class="absolute bottom-7 left-11 w-14 h-14 rounded-full bg-gold-accent text-on-gold-accent border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center scale-105">
+      <span class="font-tile text-tile-md uppercase">K</span>
+    </div>
+
+    <!-- Resting Letter: S (Top-Left: 288 deg) -->
+    <div class="absolute top-[85px] left-4 w-14 h-14 rounded-full bg-wood-tile text-on-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+      <span class="font-tile text-tile-md uppercase">S</span>
+    </div>
+
+  </div>
+
+
+</body></html>

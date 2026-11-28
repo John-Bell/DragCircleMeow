@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Anagram Puzzle Shell (iPad) — Alpine Wordcraft</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#F6BE39',
+        'on-gold-accent': '#261A00',
+        'gold-container': '#5C4300',
+        'on-gold-container': '#FFDFA0',
+        'wood-tile': '#835425',
+        'on-wood-tile': '#FFFFFF',
+        'wood-tile-edge': '#4C2700',
+        'forest-tile': '#1E4D3B',
+        'on-forest-tile': '#FFFFFF',
+        'unsolved-tile': '#111412',
+        'on-unsolved-tile': '#E2E3E0',
+        'scrim-dark': '#0C0F0D',
+        'scrim-light': '#F9FAF6',
+        'light-primary': '#013626',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E4D3B',
+        'light-on-primary-container': '#8CBDA6',
+        'light-secondary': '#835425',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBF87',
+        'light-on-secondary-container': '#4C2700',
+        'light-tertiary': '#3E2C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#594100',
+        'light-on-tertiary-container': '#DFAA24',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF6',
+        'light-surface-dim': '#D9DAD7',
+        'light-surface-bright': '#F9FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E5',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DCE5DE',
+        'light-on-surface-variant': '#414944',
+        'light-outline': '#717974',
+        'light-outline-variant': '#C0C9C2',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#A0D1B9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A0D1B9',
+        'dark-on-primary': '#033827',
+        'dark-primary-container': '#1E4D3B',
+        'dark-on-primary-container': '#8CBDA6',
+        'dark-secondary': '#F9BA82',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#683D0F',
+        'dark-on-secondary-container': '#E6A872',
+        'dark-tertiary': '#F6BE39',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#594100',
+        'dark-on-tertiary-container': '#DFAA24',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B29',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414944',
+        'dark-on-surface-variant': '#C0C9C2',
+        'dark-outline': '#8A938D',
+        'dark-outline-variant': '#414944',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#396754',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'tile': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.04em', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.04em', fontWeight: '800' }],
+        'tile-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'tile-md': ['22px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0.08em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.04em', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tile-press': '100ms',
+        'tile-reveal': '180ms',
+        'overlay-enter': '240ms',
+      },
+      transitionDelay: {
+        'tile-press': '0ms',
+        'tile-reveal': '0ms',
+        'overlay-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-press': 'ease-out',
+        'tile-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'overlay-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;600&amp;family=Hubot+Sans:wght@700;800&amp;family=Reddit+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-scrim-dark text-on-forest-tile font-body antialiased select-none">
+
+  <!-- Locked 100vh iPad Portrait Shell -->
+  <div class="relative w-full h-[1024px] min-h-[1024px] overflow-hidden flex flex-col justify-between" data-stitch-vh="h-[1024px]===h-screen|||min-h-[1024px]===min-h-screen">
+
+    <!-- Full-bleed Alpine Lake Background + Bottom Contrast Scrim -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHm6oBzsoHw5uhCCXmH_LB8v48ojuJ4wepFQGxOwjGVqvz6hBuXB8kmCMol8r_cmv38V0Ws4d0iux9SIhxtMhxZe8Innikeh-ukTCzqZnQ-Q_iO261zXxGWN3IZt7dCEtF0oipHhEL5uuveHh9RDtx3RPn72dCbt7es-gfPiXC800ZJ6BMzgvaGLJCPvVxn0CYlT_zLWUEuSqCzeeEiKo9RucaU4eMNpp_QTTgLLnxAmyBJt2fJHT3OA" alt="Serene alpine lake and pine-covered mountain peaks" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-scrim-dark/55 via-scrim-dark/20 to-scrim-dark/80 pointer-events-none"></div>
+
+    <!-- 1. Top Bar -->
+    <header class="relative z-10 w-full max-w-2xl mx-auto px-section pt-6 pb-3 flex items-center justify-between gap-gutter-md">
+      <!-- Left: Back / Settings Icon Button -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings and pause menu" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-forest-tile/90 text-on-forest-tile border border-white/20 shadow-lg backdrop-blur-sm transition-transform duration-tile-press ease-tile-press hover:bg-forest-tile active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-accent">
+          <span class="material-symbols-outlined text-headline-md">tune</span>
+        </button>
+      </div>
+
+      <!-- Center: Level Indicator -->
+      <div class="flex flex-col items-center">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md md:text-display-lg-mobile text-on-forest-tile uppercase drop-shadow-md tabular-nums">LEVEL 1752</h1>
+      </div>
+
+      <!-- Right: Gold Coins Badge -->
+      <div class="flex items-center justify-end shrink-0">
+        <!-- COMPONENT: badge-numeric -->
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="Coins: 232" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 md:px-4 md:py-2 rounded-full bg-gold-accent text-on-gold-accent shadow-lg border border-white/40 tabular-nums">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">monetization_on</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Coins: 232</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main iPad Portrait Playfield -->
+    <main class="relative z-10 flex-1 w-full max-w-2xl mx-auto px-section flex flex-col items-center justify-between py-6">
+
+      <!-- 2. Top Half: Crossword-Style Grid -->
+      <section aria-label="Crossword puzzle grid" class="w-full flex-1 flex items-center justify-center min-h-0 py-3">
+        <div class="grid grid-cols-5 gap-gutter-md w-full max-w-md aspect-square p-gutter-md">
+
+          <!-- Row 0: P I N E S (Solved) -->
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">P</span>
+          </div>
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">I</span>
+          </div>
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">N</span>
+          </div>
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">E</span>
+          </div>
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">S</span>
+          </div>
+
+          <!-- Row 1: E (unsolved), empty, E (unsolved), empty, T (unsolved) -->
+          <div class="aspect-square rounded-xl bg-unsolved-tile/60 border border-white/20 backdrop-blur-sm shadow-inner flex items-center justify-center" aria-label="Empty letter tile"></div>
+          <div aria-hidden="true"></div>
+          <div class="aspect-square rounded-xl bg-unsolved-tile/60 border border-white/20 backdrop-blur-sm shadow-inner flex items-center justify-center" aria-label="Empty letter tile"></div>
+          <div aria-hidden="true"></div>
+          <div class="aspect-square rounded-xl bg-unsolved-tile/60 border border-white/20 backdrop-blur-sm shadow-inner flex items-center justify-center" aria-label="Empty letter tile"></div>
+
+          <!-- Row 2: A I S L E (Solved) -->
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">A</span>
+          </div>
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">I</span>
+          </div>
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">S</span>
+          </div>
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">L</span>
+          </div>
+          <div class="aspect-square rounded-xl bg-wood-tile border-t border-white/25 border-b-4 border-wood-tile-edge shadow-lg flex items-center justify-center">
+            <span data-design-text-token="tile-lg" class="font-tile text-tile-lg text-on-wood-tile uppercase">E</span>
+          </div>
+
+          <!-- Row 3: K (unsolved), empty, T (unsolved), empty, E (unsolved) -->
+          <div class="aspect-square rounded-xl bg-unsolved-tile/60 border border-white/20 backdrop-blur-sm shadow-inner flex items-center justify-center" aria-label="Empty letter tile"></div>
+          <div aria-hidden="true"></div>
+          <div class="aspect-square rounded-xl bg-unsolved-tile/60 border border-white/20 backdrop-blur-sm shadow-inner flex items-center justify-center" aria-label="Empty letter tile"></div>
+          <div aria-hidden="true"></div>
+          <div class="aspect-square rounded-xl bg-unsolved-tile/60 border border-white/20 backdrop-blur-sm shadow-inner flex items-center justify-center" aria-label="Empty letter tile"></div>
+
+          <!-- Row 4: S (unsolved), empty, empty, empty, P (unsolved) -->
+          <div class="aspect-square rounded-xl bg-unsolved-tile/60 border border-white/20 backdrop-blur-sm shadow-inner flex items-center justify-center" aria-label="Empty letter tile"></div>
+          <div aria-hidden="true"></div>
+          <div aria-hidden="true"></div>
+          <div aria-hidden="true"></div>
+          <div class="aspect-square rounded-xl bg-unsolved-tile/60 border border-white/20 backdrop-blur-sm shadow-inner flex items-center justify-center" aria-label="Empty letter tile"></div>
+
+        </div>
+      </section>
+
+      <!-- 3. Bottom Half: Interactive Wheel Container -->
+      <section aria-label="Letter wheel area" class="relative w-full flex-1 flex items-center justify-center min-h-0 pb-10">
+        <!-- Subtle Circular Radial Glow behind the Wheel -->
+        <div aria-hidden="true" class="absolute w-96 h-96 rounded-full bg-gradient-radial from-gold-accent/20 via-forest-tile/35 to-transparent blur-2xl pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute w-80 h-80 rounded-full bg-forest-tile/35 border border-white/15 shadow-2xl backdrop-blur-sm pointer-events-none"></div>
+
+        <!-- Dedicated Canvas/Engine Mount Container (No HTML letter buttons) -->
+        <div id="engine-canvas-placeholder" class="relative z-10 w-80 h-80 rounded-full flex items-center justify-center touch-none" aria-label="Interactive letter wheel canvas"></div>
+      </section>
+
+    </main>
+
+    <!-- 4. Bottom Action Bar: Floating Circular Utility Buttons -->
+    <nav aria-label="Puzzle utilities" class="fixed bottom-10 right-8 z-20 flex flex-row items-center gap-gutter-md">
+      <!-- Shuffle -->
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Shuffle letters" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-forest-tile/90 text-on-forest-tile border border-white/20 shadow-lg backdrop-blur-sm transition-transform duration-tile-press ease-tile-press hover:bg-forest-tile active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-accent">
+        <span class="material-symbols-outlined text-headline-md">shuffle</span>
+      </button>
+
+      <!-- Hint -->
+      <!-- COMPONENT: button-icon-gold -->
+      <button data-component-id="button-icon-gold" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reveal letter hint" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gold-accent text-on-gold-accent border-b-2 border-wood-tile-edge shadow-lg transition-transform duration-tile-press ease-tile-press hover:brightness-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">lightbulb</span>
+      </button>
+
+      <!-- Target -->
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Target specific tile" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-forest-tile/90 text-on-forest-tile border border-white/20 shadow-lg backdrop-blur-sm transition-transform duration-tile-press ease-tile-press hover:bg-forest-tile active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-accent">
+        <span class="material-symbols-outlined text-headline-md">my_location</span>
+      </button>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Alpine Wordcraft Semantic Colors (verbatim from DESIGN.md) */
+  --color-gold-accent: #F6BE39;
+  --color-on-gold-accent: #261A00;
+  --color-gold-container: #5C4300;
+  --color-on-gold-container: #FFDFA0;
+  --color-wood-tile: #835425;
+  --color-on-wood-tile: #FFFFFF;
+  --color-wood-tile-edge: #4C2700;
+  --color-forest-tile: #1E4D3B;
+  --color-on-forest-tile: #FFFFFF;
+  --color-unsolved-tile: #111412;
+  --color-on-unsolved-tile: #E2E3E0;
+  --color-scrim-dark: #0C0F0D;
+  --color-scrim-light: #F9FAF6;
+
+  /* Light Palette */
+  --color-light-primary: #013626;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #1E4D3B;
+  --color-light-on-primary-container: #8CBDA6;
+  --color-light-secondary: #835425;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFBF87;
+  --color-light-on-secondary-container: #4C2700;
+  --color-light-tertiary: #3E2C00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #594100;
+  --color-light-on-tertiary-container: #DFAA24;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F9FAF6;
+  --color-light-on-background: #1A1C1A;
+  --color-light-surface: #F9FAF6;
+  --color-light-surface-dim: #D9DAD7;
+  --color-light-surface-bright: #F9FAF6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3F4F1;
+  --color-light-surface-container: #EDEEEB;
+  --color-light-surface-container-high: #E7E8E5;
+  --color-light-surface-container-highest: #E2E3E0;
+  --color-light-on-surface: #1A1C1A;
+  --color-light-surface-variant: #DCE5DE;
+  --color-light-on-surface-variant: #414944;
+  --color-light-outline: #717974;
+  --color-light-outline-variant: #C0C9C2;
+  --color-light-inverse-surface: #2E312F;
+  --color-light-inverse-on-surface: #F0F1EE;
+  --color-light-inverse-primary: #A0D1B9;
+  --color-light-shadow: #000000;
+  --color-light-scrim: #000000;
+
+  /* Dark Palette */
+  --color-dark-primary: #A0D1B9;
+  --color-dark-on-primary: #033827;
+  --color-dark-primary-container: #1E4D3B;
+  --color-dark-on-primary-container: #8CBDA6;
+  --color-dark-secondary: #F9BA82;
+  --color-dark-on-secondary: #4C2700;
+  --color-dark-secondary-container: #683D0F;
+  --color-dark-on-secondary-container: #E6A872;
+  --color-dark-tertiary: #F6BE39;
+  --color-dark-on-tertiary: #402D00;
+  --color-dark-tertiary-container: #594100;
+  --color-dark-on-tertiary-container: #DFAA24;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #111412;
+  --color-dark-on-background: #E2E3E0;
+  --color-dark-surface: #111412;
+  --color-dark-surface-dim: #111412;
+  --color-dark-surface-bright: #373A38;
+  --color-dark-surface-container-lowest: #0C0F0D;
+  --color-dark-surface-container-low: #1A1C1A;
+  --color-dark-surface-container: #1E201E;
+  --color-dark-surface-container-high: #282B29;
+  --color-dark-surface-container-highest: #333533;
+  --color-dark-on-surface: #E2E3E0;
+  --color-dark-surface-variant: #414944;
+  --color-dark-on-surface-variant: #C0C9C2;
+  --color-dark-outline: #8A938D;
+  --color-dark-outline-variant: #414944;
+  --color-dark-inverse-surface: #E2E3E0;
+  --color-dark-inverse-on-surface: #2E312F;
+  --color-dark-inverse-primary: #396754;
+  --color-dark-shadow: #000000;
+  --color-dark-scrim: #000000;
+
+  /* Border Radii (verbatim from DESIGN.md) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing Rhythm (4px base unit / 8px primary rhythm) */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 20px;
+
+  /* Typography Families */
+  --font-display: "Hubot Sans Variable", "Hubot Sans", sans-serif;
+  --font-tile: "Hubot Sans Variable", "Hubot Sans", sans-serif;
+  --font-headline: "Hubot Sans Variable", "Hubot Sans", sans-serif;
+  --font-title: "Commissioner", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-mono-num: "Reddit Mono", monospace;
+
+  /* Typography Scale */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 40px;
+  --text-display-lg--letter-spacing: 0.04em;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 32px;
+  --text-display-lg-mobile--letter-spacing: 0.04em;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-tile-lg: 28px;
+  --text-tile-lg--line-height: 32px;
+  --text-tile-lg--letter-spacing: 0.02em;
+  --text-tile-lg--font-weight: 700;
+
+  --text-tile-md: 22px;
+  --text-tile-md--line-height: 26px;
+  --text-tile-md--letter-spacing: 0.02em;
+  --text-tile-md--font-weight: 700;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: 0.08em;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0.01em;
+  --text-title-md--font-weight: 600;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0em;
+  --text-body-md--font-weight: 500;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.04em;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.04em;
+  --text-label-sm--font-weight: 600;
+
+  /* Motion & Micro-interaction Tokens */
+  --transition-duration-tile-press: 100ms;
+  --transition-duration-tile-reveal: 180ms;
+  --transition-duration-overlay-enter: 240ms;
+  --ease-tile-press: ease-out;
+  --ease-tile-reveal: cubic-bezier(0.2, 0, 0, 1);
+  --ease-overlay-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer utilities {
+  .bg-gradient-radial {
+    background-image: radial-gradient(var(--tw-gradient-stops));
+  }
+}
+
+@keyframes tileReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes overlayEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-tile-reveal {
+  animation: tileReveal 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-overlay-enter {
+  animation: overlayEnter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-reveal,
+  .animate-overlay-enter {
+    animation: none;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
