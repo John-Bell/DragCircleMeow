@@ -13,8 +13,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.svg', 'alpine-backdrop.jpg'],
       manifest: {
         id: '/DragCircleMeow/',
-        name: 'Alpine Wordcraft',
-        short_name: 'Wordcraft',
+        name: 'Drag Circle Meow',
+        short_name: 'Drag Circle Meow',
         lang: 'en-GB',
         description: 'A calming, tactile offline-first anagram crossword puzzle game.',
         theme_color: '#0C0F0D',
