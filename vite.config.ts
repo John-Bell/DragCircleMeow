@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  base: '/DragCircleMeow/',
   plugins: [
     react(),
     tailwindcss(),
@@ -11,6 +12,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.svg', 'alpine-backdrop.jpg'],
       manifest: {
+        id: '/DragCircleMeow/',
         name: 'Alpine Wordcraft',
         short_name: 'Wordcraft',
         lang: 'en-GB',
@@ -19,7 +21,8 @@ export default defineConfig({
         background_color: '#0C0F0D',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/',
+        scope: '/DragCircleMeow/',
+        start_url: '/DragCircleMeow/',
         icons: [
           {
             src: 'favicon.svg',

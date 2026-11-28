@@ -18,7 +18,7 @@ export function App() {
     <div className="relative w-full h-dvh min-h-dvh overflow-hidden flex flex-col justify-between bg-scrim-dark">
       {/* Full-bleed Local Offline Alpine Lake Backdrop + Contrast Scrim */}
       <img
-        src="/alpine-backdrop.jpg"
+        src={`${import.meta.env.BASE_URL}alpine-backdrop.jpg`}
         alt="Serene alpine lake and pine-covered mountain peaks"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       />
