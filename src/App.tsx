@@ -41,8 +41,8 @@ export function App() {
         </>
       ) : (
         <div className="relative z-10 flex-1 flex items-center justify-center">
-          <span className="font-headline text-headline-md uppercase text-on-forest-tile tracking-widest">
-            ALPINE WORDCRAFT
+          <span className="font-headline text-headline-md text-on-forest-tile tracking-widest">
+            Drag Circle Meow
           </span>
         </div>
       )}
